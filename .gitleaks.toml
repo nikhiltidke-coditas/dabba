@@ -1,0 +1,21 @@
+# Gitleaks config for Dabba. Default rules plus project rules for Indian financial identifiers.
+title = "Dabba gitleaks config"
+[extend]
+useDefault = true
+
+[[rules]]
+id = "dabba-upi-id"
+description = "UPI ID (cook/rider payout details must never be committed)"
+regex = '''\b[a-zA-Z0-9.\-_]{2,256}@(okaxis|oksbi|okhdfcbank|okicici|ybl|paytm|upi|ibl|axl)\b'''
+tags = ["pii", "financial"]
+
+[[rules]]
+id = "dabba-indian-mobile"
+description = "Indian mobile number (use synthetic 9999900000-style numbers in fixtures)"
+regex = '''(?:\+91[ -]?)?\b[6-9][0-9]{9}\b'''
+tags = ["pii"]
+
+[allowlist]
+description = "Synthetic test numbers"
+regexes = ['''9999900\d{3}''']
+paths = ['''(^|/)node_modules/''', '''(^|/)pnpm-lock\.yaml$''']

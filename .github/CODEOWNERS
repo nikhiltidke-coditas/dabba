@@ -1,0 +1,11 @@
+# Replace @nikhiltidke-coditas with real GitHub handles (TASKS.md). Later rules win.
+*                                   @nikhiltidke-coditas
+/docs/SPEC.md                       @nikhiltidke-coditas
+/docs/domain/                       @nikhiltidke-coditas
+/packages/shared/                   @nikhiltidke-coditas
+# Money and diet need a second pair of eyes (finance/product reviewer when available)
+/services/api/src/ledger/           @nikhiltidke-coditas
+/packages/shared/money/             @nikhiltidke-coditas
+/packages/shared/diet/              @nikhiltidke-coditas
+/apps/partner/src/shell/            @nikhiltidke-coditas
+/.github/                           @nikhiltidke-coditas

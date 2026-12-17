@@ -1,0 +1,29 @@
+name: Feature request
+description: Propose a change. Accepted requests become a spec in specs/.
+title: "feat: "
+labels: [enhancement, needs-spec]
+body:
+  - type: textarea
+    id: problem
+    attributes: {label: Problem, description: Who hits it and how often?}
+    validations: {required: true}
+  - type: checkboxes
+    id: actors
+    attributes:
+      label: Who is affected
+      options:
+        - label: Subscriber / member
+        - label: Cook
+        - label: Rider
+        - label: Ops
+        - label: Finance
+  - type: textarea
+    id: acceptance
+    attributes: {label: Acceptance criteria, placeholder: "WHEN … THE SYSTEM SHALL …"}
+    validations: {required: true}
+  - type: dropdown
+    id: risk
+    attributes:
+      label: Touches money, diet safety or personal data?
+      options: ["No", "Money", "Diet / allergens", "Personal data", "Several", "Not sure"]
+    validations: {required: true}

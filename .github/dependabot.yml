@@ -1,0 +1,7 @@
+# Add npm ecosystems when spec 001 scaffolds the workspace.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: {interval: weekly, day: monday}
+    commit-message: {prefix: "deps(actions)"}

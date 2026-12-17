@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+.expo/
+coverage/
+.turbo/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+*.tfstate*
+*.tfvars
+!*.tfvars.example
+pilot-data/
+.claude/settings.local.json

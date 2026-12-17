@@ -1,0 +1,6 @@
+# 0007 — The meal order is the unit of billing, allocation and delivery
+**Status:** proposed · **Date:** 2026-12-17
+**Context:** "Customer should only pay for what they actually get" (R4), with monthly advance payment, skips, pauses, redirects (R2), group subscriptions (R6), cook price changes (C5) and per-meal commission. A subscription-level charge cannot express these.
+**Decision:** A subscription credits a wallet. At each day's cutoff the system creates one **meal order** per member per working day (unless skipped/paused), snapshotting cook, dish, address, price and commission (INV-7). Delivery of a meal order charges the wallet and recognises cook payable and commission; failure leads to an incident and compensation. Unused wallet balance at period end follows the policy from Q-C3.
+**Alternatives considered:** Charge the full month up front as revenue and refund skips (refund-heavy, breaks INV-4 accounting); charge per subscription-day for the whole group (can't handle one flatmate skipping or a member-specific diet reassignment).
+**Consequences:** Clear per-meal audit trail for finance, ops and fault attribution. The cutoff job is critical and must be idempotent. Pricing changes apply naturally to future meal orders only.

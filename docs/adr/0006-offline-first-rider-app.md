@@ -1,0 +1,6 @@
+# 0006 — Offline-first rider app with an idempotent action outbox
+**Status:** proposed · **Date:** 2026-12-17
+**Context:** In IT-park basements there is no network; the app hangs and riders don't know whether a delivery was recorded (D4). Fault attribution needs trustworthy timestamps (D5, INV-10). Box tracking needs every handoff recorded (D2, INV-9).
+**Decision:** The rider app (and cook-app day actions) downloads the day's run before departure and records every action to a local outbox with a client-generated ID and device time; a sync worker sends actions with an `Idempotency-Key`; the server stores the key uniquely and returns the original result on replay, and records both device time and receive time. Sync state is always visible. Conflict rules are written per action in the owning spec. Mechanics: `offline-action` skill.
+**Alternatives considered:** Online-only with retries (fails in basements — the current problem); SMS fallback for scans (costly, no photos, hard to make idempotent); full CRDT sync (overkill for append-only actions).
+**Consequences:** Rider screens must render from local data. Server handlers must be idempotent and tolerant of out-of-order arrival. Device clock skew must be detected.

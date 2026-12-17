@@ -1,0 +1,6 @@
+# 0005 — Double-entry ledger in integer paise
+**Status:** proposed · **Date:** 2026-12-17
+**Context:** Finance must tally every rupee at month end (F1) and was off last month (F2). Money flows: monthly advances, per-meal charges, refunds, compensation, late-skip fees, commission, weekly cook payouts, possibly box deposits. INV-4 and INV-5.
+**Decision:** All money is recorded as append-only, balanced double-entry transactions in integer paise, in a ledger module that is the only writer of money. Balances are sums of entries (cached balances are verifiable). Every transaction has a unique source for idempotency and links reversals to originals. Chart of accounts drafted in `.claude/skills/ledger-change/SKILL.md`, finalised in specs 003 and 006 with finance.
+**Alternatives considered:** Balance columns updated in place (fast to build; impossible to reconcile — the pilot's problem); relying on the payment gateway dashboard (doesn't know about meals, payouts or compensation); a third-party ledger service (cost and vendor risk at this scale; revisit later).
+**Consequences:** Every money feature writes a posting table first (`ledger-change` skill). Month-end reports come straight from the ledger. Slightly more work per feature; far fewer finance surprises.

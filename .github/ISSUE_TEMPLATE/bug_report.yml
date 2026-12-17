@@ -1,0 +1,35 @@
+name: Bug report
+description: Something in Dabba does not work as expected.
+title: "bug: "
+labels: [bug, triage]
+body:
+  - type: markdown
+    attributes:
+      value: "**No real customer data**: no phone numbers, addresses, allergy details or bank/UPI IDs."
+  - type: dropdown
+    id: app
+    attributes:
+      label: App
+      options: [Customer, Cook, Rider, Ops console, Finance views, API / jobs, Other]
+    validations: {required: true}
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Subscription / wallet, Skip-pause-redirect / cutoff, Menu / capacity, Reassignment, Delivery / boxes / offline sync, Incident / compensation, Payout / ledger, Other]
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes: {label: What happened}
+    validations: {required: true}
+  - type: textarea
+    id: expected
+    attributes: {label: What you expected}
+    validations: {required: true}
+  - type: textarea
+    id: steps
+    attributes: {label: Steps to reproduce (service date, time in IST, online/offline)}
+    validations: {required: true}
+  - type: input
+    id: version
+    attributes: {label: App version / commit}
