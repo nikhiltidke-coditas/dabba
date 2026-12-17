@@ -7,7 +7,7 @@ Home-cooked lunch subscriptions. Home cooks publish a weekly menu and capacity; 
 ## Read first
 - `docs/discovery/`: what the client said (call notes), the **open questions**, and the **MVP assumptions** (`mvp-assumptions.md`, `A-…` IDs) we build on until the client confirms. Never invent a value that isn't there; assumptions are settings, not constants.
 - `docs/domain/invariants.md`: **the rules the business cannot break** (`INV-n`). Every design states which ones it touches.
-- `docs/domain/glossary.md` (use these words in code and UI) · `docs/domain/lifecycles.md` (state machines).
+- `docs/domain/glossary.md` (use these words in code and UI) · `docs/domain/lifecycles.md` (state machines) · `docs/process-glossary.md` (FR, NFR, AC, ADR, INV… explained).
 - `docs/SPEC.md`: the API and data contract as it is today (empty until spec 001). Apps and API are built against it independently.
 - `specs/`: change proposals, `specs/NNN-title/` with `requirements.md` → `design.md` → `tasks.md` (see `specs/README.md`).
 - `docs/SDD.md`: system design and FR/NFR traceability · `docs/adr/`: decisions.
