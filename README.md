@@ -21,6 +21,7 @@ packages/shared/ contract types, money, diet rules, calendar
 docs/
   discovery/     client call notes, open questions
   domain/        invariants, glossary, lifecycles
+  process-glossary.md  FR, NFR, AC, ADR, INV… explained (with DevOps analogies)
   adr/           architecture decision records
   SPEC.md        API + data contract (current)
   SDD.md         system design + requirement traceability
