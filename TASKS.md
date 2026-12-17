@@ -11,7 +11,7 @@ Legend: `[x]` done · `[ ]` todo · **owner** = agent in `.claude/agents/` (or `
 - [x] Spec templates and `specs/README.md`; ADR template and index
 - [x] `.github/` PR template, issue templates, CODEOWNERS, docs CI, dependabot (actions only)
 - [x] `scripts/check-docs.sh`
-- [ ] Create the GitHub repo, push, set branch protection on `main` — user
+- [x] GitHub repo created and pushed; `main` protected (PR + `check-docs` + `gitleaks`, up to date, linear, squash-only, no force push, admins included) — user/lead
 - [x] CODEOWNERS and SECURITY.md owner set to @nikhiltidke-coditas — lead
 
 ### Discovery — owner: architect / lead
