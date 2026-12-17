@@ -60,6 +60,6 @@ Reserved numbers and titles are in `PLAN.md`. Add a row here when `/spec` create
 
 | Spec | Title | Status | FRs |
 |---|---|---|---|
-| [001](001-foundation/requirements.md) | Foundation: monorepo, environments, identity, settings, audit, notifications, app shells | draft | FR-1 … FR-19 |
+| [001](001-foundation/requirements.md) | Foundation: monorepo, environments, identity, settings, audit, notifications, app shells | approved (requirements) | FR-1 … FR-19 |
 
 `/status` and `scripts/check-docs.sh` read this table.

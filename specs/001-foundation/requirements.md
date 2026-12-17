@@ -1,6 +1,6 @@
 # 001 — Foundation: Requirements
 
-**Status:** draft · **Spec:** 001 · **Updated:** 2026-12-17
+**Status:** approved · **Spec:** 001 · **Updated:** 2026-12-17
 **Author:** architect (via `/spec`) · **Approver:** user (lead) · **Client sign-off:** needed only for the new questions in §9.2 that name a client contact (accounts, vendors, legal text); the rest is not needed
 
 ## 1. Context
@@ -258,7 +258,7 @@ Dabba has no application code yet (Phase 0). Every Phase 1 spec (002–006) need
 | AC-16.5 | THE shared package SHALL expose the account states and allowed transitions (FR-5) as shared enums. |
 | AC-16.6 | THE shared package SHALL contain only pure functions with no I/O, and SHALL have 100 % line and branch unit-test coverage. |
 
-### FR-17 — Scheduled jobs (proposed addition)
+### FR-17 — Scheduled jobs
 **Story:** As the FDE, I want jobs that run at a wall-clock time in India, exactly once per occurrence, and can be safely re-run, so that the cutoff (004) and payout (006) jobs are built on a tested base.
 
 | ID | Acceptance criterion |
@@ -389,7 +389,7 @@ From [mvp-assumptions.md](../../docs/discovery/mvp-assumptions.md); questions in
 ⚠ Risk flags relevant here: **A-S2** (date) directly affects 001's schedule. The ledger/safety ⚠ rows are only stored as editable defaults in 001, so a client change is a settings edit, not rework.
 
 ### 9.2 New open questions for foundation (proposed)
-These are **not yet** in `open-questions.md` / `mvp-assumptions.md`. They should be added there (as `Q-P…` / `A-P…`, "P" for platform) **only after the user approves them**. Each proposed default is an **assumption** and is configurable where marked.
+Approved 2026-12-17 and added to `open-questions.md` / `mvp-assumptions.md` (`Q-P…` / `A-P…`, "P" for platform). Each proposed default is an **assumption** and is configurable where marked.
 
 | Q | P | Question | Ask | **Proposed assumption** (default) |
 |---|---|---|---|---|
@@ -423,12 +423,12 @@ Configurable. Approve or change these with this spec.
 | Point-in-time-recovery retention (AC-3.1) | ≥ 7 days |
 | Restore drill (AC-3.2) | before launch, then quarterly |
 
-### 9.4 Scope decisions for the approver
+### 9.4 Scope decisions (approved 2026-12-17: all four as written, FR-17 kept)
 1. **FR-17 Scheduled jobs** is an addition to the requested scope. It belongs here because the job-queue choice is reserved for spec 001 (ADR 0004, `docs/adr/README.md`), and the first real job (cutoff, 004) is invariant-critical (INV-6). Drop it and the choice moves to 004.
 2. **Ledger skeleton** is excluded (§7).
 3. **Holiday editing by ops** (A-C5) is deferred to 004. In 001 the `holidays` setting is admin-only, like every setting in `docs/SPEC.md`.
 4. **Diet vocabulary vs `allergen_list` setting.** The shared code has a fixed vocabulary while the setting is editable. How a newly added allergen reaches the shared rules is a design question for 002/003, not 001.
 
 ## 10. Approval
-- [ ] Requirements approved by the user (date, name)
-- [ ] New questions Q-P1 … Q-P17 and assumptions A-P1 … A-P17 approved for adding to `open-questions.md` / `mvp-assumptions.md`
+- [x] Requirements approved by the user (2026-12-17, nikhiltidke-coditas), including NFR-8…NFR-18 targets and §9.3 engineering defaults
+- [x] New questions Q-P1 … Q-P17 and assumptions A-P1 … A-P17 approved and added to `open-questions.md` / `mvp-assumptions.md` (2026-12-17)

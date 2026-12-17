@@ -74,3 +74,24 @@ Priority: **P0** blocks the first spec · **P1** blocks a later spec · **P2** c
 | Q-F2 | P1 | Accounting tool for export (Tally, Zoho Books)? Required month-end reports? | Shatakshi |
 | Q-F3 | P1 | Who can issue manual refunds / credits, and up to what amount without approval? | Shatakshi, Rahul |
 | Q-F4 | P2 | Can we get the pilot data (subscribers, payments, payouts) to test reconciliation? | Shatakshi |
+
+## Platform (spec 001)
+| ID | P | Question | Ask |
+|---|---|---|---|
+| Q-P1 | P0 | Cloud provider preference? Does the client have an existing cloud account, credits or billing entity? | Aniruddha |
+| Q-P2 | P0 | Domain name(s) for the customer app, ops console and API? Who owns the domain? | Aniruddha |
+| Q-P3 | P0 | WhatsApp/SMS provider? Is there a DLT entity/sender ID and a Meta Business account? Should OTP go by SMS or WhatsApp? | Aniruddha, Rahul |
+| Q-P4 | P1 | Who owns the Google Play developer account (and later Apple)? | Aniruddha |
+| Q-P5 | P2 | Is phone OTP enough for ops/finance/admin, or do they want Google Workspace SSO or a second factor? | Aniruddha |
+| Q-P6 | P1 | Which languages: Hindi, Marathi (depends on the city, A-S3), others? For which apps? | Rahul (cooks), Mitul (riders), Aniruddha |
+| Q-P7 | P1 | Do riders use their own phones or Dabba-provided devices? | Mitul |
+| Q-P8 | P1 | Who are the launch staff accounts and who is admin? Can ops (e.g. Mitul) create rider accounts? | Aniruddha, Rahul |
+| Q-P9 | P1 | Must all data stay in India, or may non-personal telemetry (error tracking, CI logs) use tools hosted elsewhere? | Aniruddha (legal) |
+| Q-P10 | P1 | Who drafts and approves the privacy notice, terms and consent text? Who is the grievance contact? | Aniruddha (legal) |
+| Q-P11 | P1 | Account deletion: how fast, and what must be kept? | Aniruddha (legal), Shatakshi |
+| Q-P12 | P2 | Retention periods for audit records, notification records and logs? | Shatakshi (with CA), Aniruddha |
+| Q-P13 | P1 | Can one person hold several roles on one phone number (e.g. a cook who also subscribes, or a staff member who rides)? | Aniruddha, Rahul |
+| Q-P14 | P2 | Sign-in policy: Indian numbers only? Session length? | Aniruddha |
+| Q-P15 | P2 | May we deploy to production during lunch operations? | Rahul |
+| Q-P16 | P2 | Who gets platform alerts besides the FDE, and through which channel? | Aniruddha |
+| Q-P17 | P1 | `zones` (A-S3) and `alert_rules` (A-O1) are settings in `mvp-assumptions.md` but missing from the `docs/SPEC.md` settings table. Add them in 001? | user (lead) |

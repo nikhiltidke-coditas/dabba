@@ -76,3 +76,14 @@ Stored in the database, editable by `admin` in the ops console, audited. Code re
 | `dispute_hours` | `48` | A-G4 |
 | `ratings_enabled` | `false` | A-G5 |
 | `ops_credit_limit_paise` | `50000` | A-F3 |
+| `zones` | empty (ops defines pin codes) | A-S3, A-P17 |
+| `alert_rules` | the A-O1 list | A-O1, A-P17 |
+| `notification_fallback_sec` | `120` | A-P3 |
+| `deletion_response_days` | `30` | A-P11 |
+| `otp_length` | `6` | A-P14 |
+| `otp_ttl_sec` | `300` | A-P14 |
+| `otp_max_verify_attempts` | `5` | A-P14 |
+| `otp_max_sends_15min` | `3` | A-P14 |
+| `otp_max_sends_day` | `10` | A-P14 |
+| `session_days_subscriber_partner` | `30` (sliding) | A-P14 |
+| `session_hours_staff` | `12` | A-P14 |

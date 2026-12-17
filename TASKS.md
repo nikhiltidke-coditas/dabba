@@ -26,12 +26,14 @@ Legend: `[x]` done · `[ ]` todo · **owner** = agent in `.claude/agents/` (or `
 ### Decisions — owner: lead + user
 - [x] ADR 0003 accepted: three app codebases (customer web-first, partner cook+rider, ops) — user
 - [x] ADR 0004 accepted: TypeScript, Expo, React, Node, PostgreSQL, Razorpay — user
-- [ ] ADR 0008 (WhatsApp/SMS for critical messages): pick provider in spec 001
+- [ ] ADR 0008 (WhatsApp/SMS for critical messages): pick provider in spec 001 design
+- [x] Cloud: AWS Mumbai assumed (A-P1); hosting ADR in spec 001 design
 - [ ] Accept / change ADR 0005 (ledger), 0006 (offline rider), 0007 (meal order as billing unit)
 - [ ] Payment gateway: Razorpay assumed (A-F1) → ADR when confirmed
 
 ### Next
-- [ ] `/spec foundation` → spec 001 🔄 requirements in progress
+- [x] `/spec foundation` → spec 001 requirements approved (19 FRs, 119 ACs) — user
+- [ ] `/plan specs/001-foundation` → design + tasks 🔄
 
 ## Phase 1–3
 Specs 001–011 are listed in `PLAN.md`. Each gets a heading here when `/plan` approves it.

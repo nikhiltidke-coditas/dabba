@@ -75,5 +75,26 @@ Each row answers one question in [open-questions.md](open-questions.md) so the M
 | A-F3 | Q-F3 | Ops can issue credits up to **₹500 per incident**; above that, and all cash refunds, need finance | `ops_credit_limit_paise` = `50000` | |
 | A-F4 | Q-F4 | Synthetic data until anonymised pilot data arrives | — | |
 
+## Platform (spec 001, approved 2026-12-17)
+| ID | Q | MVP assumption | Setting | Risk |
+|---|---|---|---|---|
+| A-P1 | Q-P1 | AWS, Mumbai region (`ap-south-1`): managed containers, managed PostgreSQL, managed secrets. Account owned by the client's legal entity, FDE has admin access. Final choice recorded as an ADR in the design. | — | ⚠ vendor |
+| A-P2 | Q-P2 | a client-owned domain with subdomains `app.` (customer), `ops.` (console), `api.`; staging on `staging-*` subdomains. Until it is bought, staging uses the provider's default hostnames. | — |  |
+| A-P3 | Q-P3 | one provider offering both WhatsApp Business API and DLT SMS (shortlist per ADR 0008, picked in design on price, template approval time and delivery reports). A dedicated sender number, separate from the manual support number (A-O2). **OTP by SMS** (DLT OTP template), with "send on WhatsApp instead" offered. Critical WhatsApp→SMS fallback after `notification_fallback_sec` = `120`. | `notification_fallback_sec` = `120` | ⚠ vendor |
+| A-P4 | Q-P4 | an organisation Play Console account under the client's legal entity (personal accounts face extra closed-testing requirements before production). Until it exists, the partner app is distributed to internal testers via EAS internal distribution. | — |  |
+| A-P5 | Q-P5 | phone OTP for all staff, with shorter staff sessions (A-P14). No SSO in MVP; revisit after launch. | — |  |
+| A-P6 | Q-P6 | English only at launch for all apps, with every string in a translation catalogue (AC-12.5, AC-13.4) so adding Hindi or a regional language is a content change. Hindi for the partner app is the first candidate if confirmed. | — |  |
+| A-P7 | Q-P7 | riders' own Android phones meeting A-R5; app installed from the internal/closed testing link; no device management. | — |  |
+| A-P8 | Q-P8 | admins = Aniruddha + FDE; ops = Rahul + 2 team members + Mitul; finance = Shatakshi. Only admin creates staff and rider accounts in 001. | — |  |
+| A-P9 | Q-P9 | all personal data stored and processed in India. Third-party tools outside India receive no personal data (enforced by AC-18.4). | — |  |
+| A-P10 | Q-P10 | FDE writes placeholder text, versioned in the system; legal review before launch (together with A-D5's legal review); grievance contact = a named client person, to be supplied. | — |  |
+| A-P11 | Q-P11 | request recorded and acknowledged at once; handled manually by admin within `deletion_response_days` = `30` until the anonymisation flow ships; ledger and audit entries kept (privacy rule). | `deletion_response_days` = `30` |  |
+| A-P12 | Q-P12 | audit records kept for the life of the system in MVP; notification records 180 days; application logs 30 days; error events 90 days; sync-check actions 30 days. | — |  |
+| A-P13 | Q-P13 | one account per phone number. Roles are a set: `subscriber` may be combined with anything. At most one of `cook` / `rider`. Staff roles (`ops`, `finance`, `admin`) may be combined with each other. | — |  |
+| A-P14 | Q-P14 | `+91` mobile numbers only. 6-digit OTP valid 5 min, at most 5 verify attempts. At most 3 sends per number per 15 min and 10 per day, plus per-device/network limits. Sessions: subscriber and partner 30 days sliding; staff 12 h. All are settings. | `otp_*`, `session_*` (see SPEC.md) |  |
+| A-P15 | Q-P15 | no production deploys on weekdays 10:00–14:00 IST except hotfixes with recorded approval (AC-2.7). | — |  |
+| A-P16 | Q-P16 | FDE only, by email and phone push from the monitoring tool. Ops alerts (A-O1) are spec 009. | — |  |
+| A-P17 | Q-P17 | yes, store both in 001. `zones` starts empty until ops defines the city's pin codes (A-S3); `alert_rules` default = the A-O1 list. They are not used until 003/009. | `zones`, `alert_rules` |  |
+
 ## Confirm these first (expensive if wrong)
-A-C2, A-C3, A-C4, A-K7 (money/ledger shape) · A-D2, A-D3, A-D5 (safety/legal) · A-F1 (vendor) · A-S2 (date).
+A-C2, A-C3, A-C4, A-K7 (money/ledger shape) · A-D2, A-D3, A-D5 (safety/legal) · A-F1, A-P1, A-P3 (vendor/accounts) · A-S2 (date).
